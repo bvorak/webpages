@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classifier Overview</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --panel: rgba(255, 255, 255, 0.88);
+      --panel-border: rgba(32, 54, 85, 0.12);
+      --text: #132238;
+      --muted: #5e6b7a;
+      --accent: #1f6feb;
+      --accent-2: #0e9f6e;
+      --accent-3: #8b5cf6;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(31, 111, 235, 0.10), transparent 35%),
+        radial-gradient(circle at top right, rgba(139, 92, 246, 0.10), transparent 30%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .page { max-width: 1700px; margin: 0 auto; padding: 28px; }
+    .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: stretch; margin-bottom: 18px; }
+    .hero-main, .hero-side, .summary-card, .run-card {
+      background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--panel-border);
+      box-shadow: var(--shadow); border-radius: 22px;
+    }
+    .hero-main { padding: 24px 26px; }
+    .hero-side { padding: 18px 20px; }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px; border-radius: 999px;
+      background: rgba(31, 111, 235, 0.10); color: var(--accent); font-size: 12px; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h1 { margin: 14px 0 10px; font-size: 34px; line-height: 1.05; letter-spacing: -0.03em; }
+    .lede { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 82ch; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .summary-card { padding: 14px 16px; min-height: 86px; }
+    .summary-card span { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 8px; }
+    .summary-card strong { font-size: 24px; letter-spacing: -0.02em; }
+    .summary-highlight {
+      display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 14px; padding: 14px 16px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(31, 111, 235, 0.10), rgba(14, 159, 110, 0.10)); color: #17304a; font-size: 13px;
+    }
+    .summary-highlight strong { margin-right: 4px; }
+    .note { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .section-title { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 24px 0 14px; }
+    .section-title h2 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .section-title p { margin: 0; color: var(--muted); font-size: 13px; }
+    .runs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px; }
+    .run-card { padding: 18px; border-left: 5px solid rgba(31, 111, 235, 0.42); }
+    .run-head { display: flex; justify-content: space-between; gap: 14px; align-items: start; margin-bottom: 12px; }
+    .run-head h2 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .run-head p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: end; }
+    .chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .chip-default { background: rgba(94, 107, 122, 0.10); color: #465362; }
+    .chip-accent { background: rgba(31, 111, 235, 0.12); color: var(--accent); }
+    .chip-secondary { background: rgba(14, 159, 110, 0.12); color: var(--accent-2); }
+    .chip-neutral { background: rgba(139, 92, 246, 0.12); color: #6d28d9; }
+    .meta-line { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; margin-bottom: 12px; border-radius: 14px; background: rgba(15, 23, 42, 0.03); color: #334155; font-size: 12px; line-height: 1.5; }
+    .meta-line strong { color: var(--text); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .metric { padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(32, 54, 85, 0.09); }
+    .metric span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .metric strong { font-size: 18px; letter-spacing: -0.02em; }
+    .detail-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 12px; align-items: start; }
+    .matrix-wrap, .errors-wrap { min-width: 0; padding: 12px; border-radius: 16px; border: 1px solid rgba(32, 54, 85, 0.08); background: rgba(255, 255, 255, 0.75); }
+    .mini-title { margin: 0 0 8px; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+    .matrix { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; }
+    .matrix th, .matrix td { border: 1px solid rgba(32, 54, 85, 0.08); padding: 4px 5px; text-align: center; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .matrix thead th, .matrix tbody th { background: rgba(15, 23, 42, 0.03); font-weight: 700; }
+    .matrix thead th:first-child { width: 64px; }
+    .errors { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .errors th, .errors td { border-bottom: 1px solid rgba(32, 54, 85, 0.08); padding: 6px 4px; text-align: left; vertical-align: top; }
+    .errors th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .errors a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .errors a:hover { text-decoration: underline; }
+    .error-note, .errors-empty { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .footer-line { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(32, 54, 85, 0.14); color: var(--muted); font-size: 11px; }
+    @media (max-width: 1100px) { .hero { grid-template-columns: 1fr; } .runs-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .page { padding: 16px; } h1 { font-size: 28px; } .metrics-grid, .detail-grid { grid-template-columns: 1fr; } .run-head { flex-direction: column; } .badges { justify-content: start; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">Classifier overview</div>
+        <h1>Compact comparison of every trained classifier in the output folder</h1>
+        <p class="lede">This dashboard scans each trained run under the output tree, then lines up the feature source, sequence type, taxonomic target, accuracy, wall-clock efficiency, confusion matrix, and linked misclassification examples from the BOLD input database.</p>
+      </div>
+      <div class="hero-side">
+        <p class="note">Highest accuracy: 1.000 on random_forest_ursus_embedding_v2. GPU timing fields are shown as compatibility values, and CPU-based runs display 0.00s.</p>
+      </div>
+    </div>
+
+    
+    <section class="summary-block">
+      <div class="summary-grid">
+        <div class='summary-card'><span>Runs discovered</span><strong>8</strong></div><div class='summary-card'><span>Embedding runs</span><strong>4</strong></div><div class='summary-card'><span>Sequence-kmer runs</span><strong>4</strong></div><div class='summary-card'><span>Protein sequence type</span><strong>2</strong></div><div class='summary-card'><span>Nucleotide sequence type</span><strong>6</strong></div><div class='summary-card'><span>Cross-validation runs</span><strong>4</strong></div><div class='summary-card'><span>Holdout runs</span><strong>4</strong></div>
+      </div>
+      
+        <div class="summary-highlight">
+          <span><strong>Best accuracy</strong> 1.000 · random_forest_ursus_embedding_v2</span>
+          <span><strong>Best mode</strong> embedding · nucleotide</span>
+          <span><strong>Fastest training</strong> 0.71s</span>
+          <span><strong>Fastest inference</strong> 0.08s</span>
+        </div>
+        
+    </section>
+    
+
+    <div class="section-title">
+      <div>
+        <h2>Run cards</h2>
+                <p>One card per trained classifier, ordered to keep each embedding run left of its matching k-mer run.</p>
+      </div>
+    </div>
+
+    <section class="runs-grid">
+      
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_taxonomy</h2>
+          <p>information.csv · target Taxonomic Group · ESM2 Embedding</p>
+        </div>
+        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">protein</span><span class="chip chip-neutral">holdout</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Amphibian, Mammal, Fish +2 more</span>
+        <span><strong>Valid rows</strong> 29391</span>
+        <span><strong>Prediction rows</strong> 4409</span>
+        <span><strong>Model size</strong> 6.24 MB</span>
+        <span><strong>Output size</strong> 49.76 MB</span>
+        <span><strong>Total wall</strong> 44.60s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>0.830</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>0.150</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>320</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>5.94s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.08s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Amphibian</th><th>Mammal</th><th>Fish</th><th>Reptile</th><th>Bird</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Amphibian</th><td style="background: rgba(32, 99, 171, 0.572)" title="600">600</td><td style="background: rgba(32, 99, 171, 0.144)" title="32">32</td><td style="background: rgba(32, 99, 171, 0.134)" title="19">19</td><td style="background: rgba(32, 99, 171, 0.185)" title="86">86</td><td style="background: rgba(32, 99, 171, 0.130)" title="13">13</td></tr><tr><th>Mammal</th><td style="background: rgba(32, 99, 171, 0.167)" title="63">63</td><td style="background: rgba(32, 99, 171, 0.589)" title="622">622</td><td style="background: rgba(32, 99, 171, 0.125)" title="6">6</td><td style="background: rgba(32, 99, 171, 0.154)" title="45">45</td><td style="background: rgba(32, 99, 171, 0.131)" title="14">14</td></tr><tr><th>Fish</th><td style="background: rgba(32, 99, 171, 0.149)" title="39">39</td><td style="background: rgba(32, 99, 171, 0.129)" title="12">12</td><td style="background: rgba(32, 99, 171, 0.624)" title="669">669</td><td style="background: rgba(32, 99, 171, 0.139)" title="25">25</td><td style="background: rgba(32, 99, 171, 0.124)" title="5">5</td></tr><tr><th>Reptile</th><td style="background: rgba(32, 99, 171, 0.210)" title="120">120</td><td style="background: rgba(32, 99, 171, 0.163)" title="57">57</td><td style="background: rgba(32, 99, 171, 0.137)" title="23">23</td><td style="background: rgba(32, 99, 171, 0.672)" title="732">732</td><td style="background: rgba(32, 99, 171, 0.152)" title="43">43</td></tr><tr><th>Bird</th><td style="background: rgba(32, 99, 171, 0.145)" title="33">33</td><td style="background: rgba(32, 99, 171, 0.137)" title="23">23</td><td style="background: rgba(32, 99, 171, 0.133)" title="17">17</td><td style="background: rgba(32, 99, 171, 0.177)" title="76">76</td><td style="background: rgba(32, 99, 171, 0.900)" title="1035">1,035</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="errors-wrap">
+      <div class="mini-title">False-positive / false-negative examples</div>
+      <table class="errors">
+        <thead>
+          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/Q6GL78" target="_blank" rel="noreferrer">Q6GL78</a></td>
+              <td>Amphibian</td>
+              <td>Reptile</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/A0A663DYT0" target="_blank" rel="noreferrer">A0A663DYT0</a></td>
+              <td>Bird</td>
+              <td>Reptile</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/Q1RM69" target="_blank" rel="noreferrer">Q1RM69</a></td>
+              <td>Fish</td>
+              <td>Reptile</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
+    </div>
+    
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 17.06s</span>
+        <span>Save 8.46s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_taxonomy_sequence_kmer</h2>
+          <p>information.csv · target Taxonomic Group · protein 3-mer · k=3</p>
+        </div>
+        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">protein</span><span class="chip chip-neutral">holdout</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Amphibian, Mammal, Fish +2 more</span>
+        <span><strong>Valid rows</strong> 29391</span>
+        <span><strong>Prediction rows</strong> 4409</span>
+        <span><strong>Model size</strong> 6.61 MB</span>
+        <span><strong>Output size</strong> 39.07 MB</span>
+        <span><strong>Total wall</strong> 1m 41.1s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>0.915</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>0.150</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>8,887</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>21.57s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.10s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Amphibian</th><th>Mammal</th><th>Fish</th><th>Reptile</th><th>Bird</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Amphibian</th><td style="background: rgba(32, 99, 171, 0.575)" title="661">661</td><td style="background: rgba(32, 99, 171, 0.139)" title="27">27</td><td style="background: rgba(32, 99, 171, 0.126)" title="9">9</td><td style="background: rgba(32, 99, 171, 0.155)" title="51">51</td><td style="background: rgba(32, 99, 171, 0.121)" title="2">2</td></tr><tr><th>Mammal</th><td style="background: rgba(32, 99, 171, 0.165)" title="65">65</td><td style="background: rgba(32, 99, 171, 0.571)" title="656">656</td><td style="background: rgba(32, 99, 171, 0.123)" title="4">4</td><td style="background: rgba(32, 99, 171, 0.136)" title="23">23</td><td style="background: rgba(32, 99, 171, 0.121)" title="2">2</td></tr><tr><th>Fish</th><td style="background: rgba(32, 99, 171, 0.145)" title="37">37</td><td style="background: rgba(32, 99, 171, 0.125)" title="7">7</td><td style="background: rgba(32, 99, 171, 0.597)" title="694">694</td><td style="background: rgba(32, 99, 171, 0.128)" title="12">12</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Reptile</th><td style="background: rgba(32, 99, 171, 0.156)" title="52">52</td><td style="background: rgba(32, 99, 171, 0.138)" title="26">26</td><td style="background: rgba(32, 99, 171, 0.123)" title="4">4</td><td style="background: rgba(32, 99, 171, 0.731)" title="888">888</td><td style="background: rgba(32, 99, 171, 0.123)" title="5">5</td></tr><tr><th>Bird</th><td style="background: rgba(32, 99, 171, 0.137)" title="24">24</td><td style="background: rgba(32, 99, 171, 0.124)" title="6">6</td><td style="background: rgba(32, 99, 171, 0.121)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.133)" title="19">19</td><td style="background: rgba(32, 99, 171, 0.900)" title="1134">1,134</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="errors-wrap">
+      <div class="mini-title">False-positive / false-negative examples</div>
+      <table class="errors">
+        <thead>
+          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/A0A087VQ86" target="_blank" rel="noreferrer">A0A087VQ86</a></td>
+              <td>Bird</td>
+              <td>Mammal</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/A0A8C5MRI8" target="_blank" rel="noreferrer">A0A8C5MRI8</a></td>
+              <td>Amphibian</td>
+              <td>Fish</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/Q1RM69" target="_blank" rel="noreferrer">Q1RM69</a></td>
+              <td>Fish</td>
+              <td>Amphibian</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
+    </div>
+    
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 1m 2.3s</span>
+        <span>Save 5.31s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_coi5p_taxonomy</h2>
+          <p>coi5p_information.csv · target Taxonomic Group · DNA Frequency Profile</p>
+        </div>
+        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">nucleotide</span><span class="chip chip-neutral">holdout</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Amphibian, Insect, Mammal +3 more</span>
+        <span><strong>Valid rows</strong> 6000</span>
+        <span><strong>Prediction rows</strong> 900</span>
+        <span><strong>Model size</strong> 41.56 MB</span>
+        <span><strong>Output size</strong> 48.38 MB</span>
+        <span><strong>Total wall</strong> 24.14s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>0.973</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>0.150</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>386</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>13.86s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.29s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Amphibian</th><th>Insect</th><th>Mammal</th><th>Fish</th><th>Reptile</th><th>Bird</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Amphibian</th><td style="background: rgba(32, 99, 171, 0.869)" title="144">144</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.136)" title="3">3</td><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td></tr><tr><th>Insect</th><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.900)" title="150">150</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Mammal</th><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.874)" title="145">145</td><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td></tr><tr><th>Fish</th><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.890)" title="148">148</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Reptile</th><td style="background: rgba(32, 99, 171, 0.172)" title="10">10</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.848)" title="140">140</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Bird</th><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.895)" title="149">149</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="errors-wrap">
+      <div class="mini-title">False-positive / false-negative examples</div>
+      <table class="errors">
+        <thead>
+          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/GBAP5758-15.COI-5P" target="_blank" rel="noreferrer">GBAP5758-15.COI-5P</a></td>
+              <td>Amphibian</td>
+              <td>Mammal</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/GBAAM35479-25.COI-5P" target="_blank" rel="noreferrer">GBAAM35479-25.COI-5P</a></td>
+              <td>Reptile</td>
+              <td>Amphibian</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/GBIR4875-13.COI-5P" target="_blank" rel="noreferrer">GBIR4875-13.COI-5P</a></td>
+              <td>Bird</td>
+              <td>Mammal</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
+    </div>
+    
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 1.88s</span>
+        <span>Save 3.02s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_coi5p_taxonomy_sequence_kmer</h2>
+          <p>coi5p_information.csv · target Taxonomic Group · dna 3-mer · k=3</p>
+        </div>
+        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">dna</span><span class="chip chip-neutral">holdout</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Amphibian, Insect, Mammal +3 more</span>
+        <span><strong>Valid rows</strong> 6000</span>
+        <span><strong>Prediction rows</strong> 900</span>
+        <span><strong>Model size</strong> 60.27 MB</span>
+        <span><strong>Output size</strong> 64.60 MB</span>
+        <span><strong>Total wall</strong> 24.11s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>0.963</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>0.150</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>125</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>14.40s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.42s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Amphibian</th><th>Insect</th><th>Mammal</th><th>Fish</th><th>Reptile</th><th>Bird</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Amphibian</th><td style="background: rgba(32, 99, 171, 0.858)" title="142">142</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.136)" title="3">3</td><td style="background: rgba(32, 99, 171, 0.136)" title="3">3</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Insect</th><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.900)" title="150">150</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Mammal</th><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.864)" title="143">143</td><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.130)" title="2">2</td></tr><tr><th>Fish</th><td style="background: rgba(32, 99, 171, 0.141)" title="4">4</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.879)" title="146">146</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Reptile</th><td style="background: rgba(32, 99, 171, 0.172)" title="10">10</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.838)" title="138">138</td><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td></tr><tr><th>Bird</th><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.125)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.890)" title="148">148</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="errors-wrap">
+      <div class="mini-title">False-positive / false-negative examples</div>
+      <table class="errors">
+        <thead>
+          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/GBABA23610-26.COI-5P" target="_blank" rel="noreferrer">GBABA23610-26.COI-5P</a></td>
+              <td>Amphibian</td>
+              <td>Mammal</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/BCAHF071-17.COI-5P" target="_blank" rel="noreferrer">BCAHF071-17.COI-5P</a></td>
+              <td>Reptile</td>
+              <td>Amphibian</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/GBAAO9223-25.COI-5P" target="_blank" rel="noreferrer">GBAAO9223-25.COI-5P</a></td>
+              <td>Amphibian</td>
+              <td>Reptile</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
+    </div>
+    
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 3.23s</span>
+        <span>Save 2.30s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_ursus_embedding_v2</h2>
+          <p>ursus_coi5p_information_v2.csv · target Species · DNA Frequency Profile</p>
+        </div>
+        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">nucleotide</span><span class="chip chip-neutral">cross-validation</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Ursus arctos, Ursus maritimus</span>
+        <span><strong>Valid rows</strong> 31</span>
+        <span><strong>Prediction rows</strong> 31</span>
+        <span><strong>Model size</strong> 9.09 KB</span>
+        <span><strong>Output size</strong> 359.13 KB</span>
+        <span><strong>Total wall</strong> 18.31s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>1.000</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>n/a</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>386</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>0.83s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.19s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Ursus arctos</th><th>Ursus maritimus</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Ursus arctos</th><td style="background: rgba(32, 99, 171, 0.900)" title="20">20</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Ursus maritimus</th><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td><td style="background: rgba(32, 99, 171, 0.549)" title="11">11</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        <div class='errors-empty'>No misclassifications in the selected sample.</div>
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 0.05s</span>
+        <span>Save 2.98s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_ursus_kmer_v2</h2>
+          <p>ursus_coi5p_information_v2.csv · target Species · dna 3-mer · k=3</p>
+        </div>
+        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">dna</span><span class="chip chip-neutral">cross-validation</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Ursus arctos, Ursus maritimus</span>
+        <span><strong>Valid rows</strong> 31</span>
+        <span><strong>Prediction rows</strong> 31</span>
+        <span><strong>Model size</strong> 14.05 KB</span>
+        <span><strong>Output size</strong> 251.94 KB</span>
+        <span><strong>Total wall</strong> 12.74s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>0.935</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>n/a</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>73</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>0.71s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.23s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Ursus arctos</th><th>Ursus maritimus</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Ursus arctos</th><td style="background: rgba(32, 99, 171, 0.900)" title="19">19</td><td style="background: rgba(32, 99, 171, 0.161)" title="1">1</td></tr><tr><th>Ursus maritimus</th><td style="background: rgba(32, 99, 171, 0.161)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.531)" title="10">10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="errors-wrap">
+      <div class="mini-title">False-positive / false-negative examples</div>
+      <table class="errors">
+        <thead>
+          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/GBAAW64558-24.COI-5P" target="_blank" rel="noreferrer">GBAAW64558-24.COI-5P</a></td>
+              <td>Ursus arctos</td>
+              <td>Ursus maritimus</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/FBTPH053-15.COI-5P" target="_blank" rel="noreferrer">FBTPH053-15.COI-5P</a></td>
+              <td>Ursus maritimus</td>
+              <td>Ursus arctos</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
+    </div>
+    
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 0.09s</span>
+        <span>Save 1.43s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_vole_embedding_cv</h2>
+          <p>vole_coi5p_information.csv · target Species · DNA Frequency Profile</p>
+        </div>
+        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">nucleotide</span><span class="chip chip-neutral">cross-validation</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Microtus agrestis, Microtus arvalis</span>
+        <span><strong>Valid rows</strong> 107</span>
+        <span><strong>Prediction rows</strong> 107</span>
+        <span><strong>Model size</strong> 12.96 KB</span>
+        <span><strong>Output size</strong> 876.79 KB</span>
+        <span><strong>Total wall</strong> 30.98s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>0.953</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>n/a</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>386</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>0.84s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.23s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Microtus agrestis</th><th>Microtus arvalis</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Microtus agrestis</th><td style="background: rgba(32, 99, 171, 0.461)" title="31">31</td><td style="background: rgba(32, 99, 171, 0.153)" title="3">3</td></tr><tr><th>Microtus arvalis</th><td style="background: rgba(32, 99, 171, 0.142)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.900)" title="71">71</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="errors-wrap">
+      <div class="mini-title">False-positive / false-negative examples</div>
+      <table class="errors">
+        <thead>
+          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/NLMAM092-25.COI-5P" target="_blank" rel="noreferrer">NLMAM092-25.COI-5P</a></td>
+              <td>Microtus agrestis</td>
+              <td>Microtus arvalis</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/NLMAM095-25.COI-5P" target="_blank" rel="noreferrer">NLMAM095-25.COI-5P</a></td>
+              <td>Microtus agrestis</td>
+              <td>Microtus arvalis</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/NLMAM096-25.COI-5P" target="_blank" rel="noreferrer">NLMAM096-25.COI-5P</a></td>
+              <td>Microtus agrestis</td>
+              <td>Microtus arvalis</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
+    </div>
+    
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 0.16s</span>
+        <span>Save 2.68s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+
+    <article class="run-card">
+      <div class="run-head">
+        <div>
+          <h2>random_forest_vole_kmer_cv</h2>
+          <p>vole_coi5p_information.csv · target Species · dna 3-mer · k=3</p>
+        </div>
+        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">dna</span><span class="chip chip-neutral">cross-validation</span></div>
+      </div>
+
+      <div class="meta-line">
+        <span><strong>Classes</strong> Microtus agrestis, Microtus arvalis</span>
+        <span><strong>Valid rows</strong> 107</span>
+        <span><strong>Prediction rows</strong> 107</span>
+        <span><strong>Model size</strong> 19.18 KB</span>
+        <span><strong>Output size</strong> 573.14 KB</span>
+        <span><strong>Total wall</strong> 24.02s</span>
+      </div>
+
+      <div class="metrics-grid">
+        
+    <div class="metric">
+      <span>Accuracy</span>
+      <strong>0.935</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Holdout</span>
+      <strong>n/a</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Feature dim</span>
+      <strong>93</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Train wall</span>
+      <strong>0.82s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>Infer wall</span>
+      <strong>0.30s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU train</span>
+      <strong>0.00s</strong>
+    </div>
+    
+    <div class="metric">
+      <span>GPU infer</span>
+      <strong>0.00s</strong>
+    </div>
+    
+      </div>
+
+      <div class="detail-grid">
+        
+    <div class="matrix-wrap">
+      <div class="mini-title">Confusion matrix</div>
+      <table class="matrix">
+        <thead>
+          <tr><th></th><th>Microtus agrestis</th><th>Microtus arvalis</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Microtus agrestis</th><td style="background: rgba(32, 99, 171, 0.439)" title="29">29</td><td style="background: rgba(32, 99, 171, 0.175)" title="5">5</td></tr><tr><th>Microtus arvalis</th><td style="background: rgba(32, 99, 171, 0.142)" title="2">2</td><td style="background: rgba(32, 99, 171, 0.900)" title="71">71</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+        
+    <div class="errors-wrap">
+      <div class="mini-title">False-positive / false-negative examples</div>
+      <table class="errors">
+        <thead>
+          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/FBMAM094-10.COI-5P" target="_blank" rel="noreferrer">FBMAM094-10.COI-5P</a></td>
+              <td>Microtus agrestis</td>
+              <td>Microtus arvalis</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/MAMAA282-21.COI-5P" target="_blank" rel="noreferrer">MAMAA282-21.COI-5P</a></td>
+              <td>Microtus agrestis</td>
+              <td>Microtus arvalis</td>
+            </tr>
+            
+            <tr>
+              <td><a href="https://portal.boldsystems.org/record/NLMAM092-25.COI-5P" target="_blank" rel="noreferrer">NLMAM092-25.COI-5P</a></td>
+              <td>Microtus agrestis</td>
+              <td>Microtus arvalis</td>
+            </tr>
+            
+        </tbody>
+      </table>
+      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
+    </div>
+    
+      </div>
+
+      <div class="footer-line">
+        <span>Feature build 0.48s</span>
+        <span>Save 2.60s</span>
+        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
+      </div>
+    </article>
+    
+    </section>
+  </div>
+</body>
+</html>
