@@ -62,7 +62,8 @@
     .run-head { display: flex; justify-content: space-between; gap: 14px; align-items: start; margin-bottom: 12px; }
     .run-head h2 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
     .run-head p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: end; }
+    .run-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; color: var(--muted); font: 700 11px "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+    .run-tags span { display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 999px; background: rgba(15, 23, 42, 0.05); }
     .chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
     .chip-default { background: rgba(94, 107, 122, 0.10); color: #465362; }
     .chip-accent { background: rgba(31, 111, 235, 0.12); color: var(--accent); }
@@ -87,9 +88,14 @@
     .errors a { color: var(--accent); text-decoration: none; font-weight: 700; }
     .errors a:hover { text-decoration: underline; }
     .error-note, .errors-empty { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+        .species-gallery { min-width: 0; padding: 12px; border-radius: 16px; border: 1px solid rgba(32, 54, 85, 0.08); background: rgba(255, 255, 255, 0.75); }
+        .species-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .species-card { margin: 0; border-radius: 14px; overflow: hidden; background: rgba(15, 23, 42, 0.03); border: 1px solid rgba(32, 54, 85, 0.08); }
+        .species-card img { display: block; width: 100%; height: 150px; object-fit: cover; }
+        .species-card figcaption { padding: 8px 10px; font-size: 11px; font-weight: 700; color: var(--text); }
     .footer-line { display: flex; flex-wrap: wrap; gap: 12px 18px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(32, 54, 85, 0.14); color: var(--muted); font-size: 11px; }
     @media (max-width: 1100px) { .hero { grid-template-columns: 1fr; } .runs-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 760px) { .page { padding: 16px; } h1 { font-size: 28px; } .metrics-grid, .detail-grid { grid-template-columns: 1fr; } .run-head { flex-direction: column; } .badges { justify-content: start; } }
+        @media (max-width: 760px) { .page { padding: 16px; } h1 { font-size: 28px; } .metrics-grid, .detail-grid, .species-grid { grid-template-columns: 1fr; } .run-head { flex-direction: column; } .badges { justify-content: start; } }
   </style>
 </head>
 <body>
@@ -101,7 +107,7 @@
         <p class="lede">This dashboard scans each trained run under the output tree, then lines up the feature source, sequence type, taxonomic target, accuracy, wall-clock efficiency, confusion matrix, and linked misclassification examples from the BOLD input database.</p>
       </div>
       <div class="hero-side">
-        <p class="note">Highest accuracy: 1.000 on random_forest_ursus_embedding_v2. GPU timing fields are shown as compatibility values, and CPU-based runs display 0.00s.</p>
+        <p class="note">Highest accuracy: 1.000 on Bear species profile. The legacy protein benchmark is excluded here so the page stays focused on the COI-5P and species-level comparisons.</p>
       </div>
     </div>
 
@@ -123,8 +129,8 @@
 
     <div class="section-title">
       <div>
-        <h2>Run cards</h2>
-                <p>One card per trained classifier, ordered to keep each embedding run left of its matching k-mer run.</p>
+        <h2>Comparison sections</h2>
+                <p>Three focused comparisons remain here: COI-5P, ursus, and vole.</p>
       </div>
     </div>
 
@@ -133,236 +139,10 @@
     <article class="run-card">
       <div class="run-head">
         <div>
-          <h2>random_forest_taxonomy</h2>
-          <p>information.csv · target Taxonomic Group · ESM2 Embedding</p>
+                    <h2>COI-5P nucleotide profile</h2>
+                    <p>All COI-5P groups · target Taxonomic Group · DNA Frequency Profile</p>
+                    <div class="run-tags">embedding · nucleotide · holdout</div>
         </div>
-        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">protein</span><span class="chip chip-neutral">holdout</span></div>
-      </div>
-
-      <div class="meta-line">
-        <span><strong>Classes</strong> Amphibian, Mammal, Fish +2 more</span>
-        <span><strong>Valid rows</strong> 29391</span>
-        <span><strong>Prediction rows</strong> 4409</span>
-        <span><strong>Model size</strong> 6.24 MB</span>
-        <span><strong>Output size</strong> 49.76 MB</span>
-        <span><strong>Total wall</strong> 44.60s</span>
-      </div>
-
-      <div class="metrics-grid">
-        
-    <div class="metric">
-      <span>Accuracy</span>
-      <strong>0.830</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Holdout</span>
-      <strong>0.150</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Feature dim</span>
-      <strong>320</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Train wall</span>
-      <strong>5.94s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Infer wall</span>
-      <strong>0.08s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
-      </div>
-
-      <div class="detail-grid">
-        
-    <div class="matrix-wrap">
-      <div class="mini-title">Confusion matrix</div>
-      <table class="matrix">
-        <thead>
-          <tr><th></th><th>Amphibian</th><th>Mammal</th><th>Fish</th><th>Reptile</th><th>Bird</th></tr>
-        </thead>
-        <tbody>
-          <tr><th>Amphibian</th><td style="background: rgba(32, 99, 171, 0.572)" title="600">600</td><td style="background: rgba(32, 99, 171, 0.144)" title="32">32</td><td style="background: rgba(32, 99, 171, 0.134)" title="19">19</td><td style="background: rgba(32, 99, 171, 0.185)" title="86">86</td><td style="background: rgba(32, 99, 171, 0.130)" title="13">13</td></tr><tr><th>Mammal</th><td style="background: rgba(32, 99, 171, 0.167)" title="63">63</td><td style="background: rgba(32, 99, 171, 0.589)" title="622">622</td><td style="background: rgba(32, 99, 171, 0.125)" title="6">6</td><td style="background: rgba(32, 99, 171, 0.154)" title="45">45</td><td style="background: rgba(32, 99, 171, 0.131)" title="14">14</td></tr><tr><th>Fish</th><td style="background: rgba(32, 99, 171, 0.149)" title="39">39</td><td style="background: rgba(32, 99, 171, 0.129)" title="12">12</td><td style="background: rgba(32, 99, 171, 0.624)" title="669">669</td><td style="background: rgba(32, 99, 171, 0.139)" title="25">25</td><td style="background: rgba(32, 99, 171, 0.124)" title="5">5</td></tr><tr><th>Reptile</th><td style="background: rgba(32, 99, 171, 0.210)" title="120">120</td><td style="background: rgba(32, 99, 171, 0.163)" title="57">57</td><td style="background: rgba(32, 99, 171, 0.137)" title="23">23</td><td style="background: rgba(32, 99, 171, 0.672)" title="732">732</td><td style="background: rgba(32, 99, 171, 0.152)" title="43">43</td></tr><tr><th>Bird</th><td style="background: rgba(32, 99, 171, 0.145)" title="33">33</td><td style="background: rgba(32, 99, 171, 0.137)" title="23">23</td><td style="background: rgba(32, 99, 171, 0.133)" title="17">17</td><td style="background: rgba(32, 99, 171, 0.177)" title="76">76</td><td style="background: rgba(32, 99, 171, 0.900)" title="1035">1,035</td></tr>
-        </tbody>
-      </table>
-    </div>
-    
-        
-    <div class="errors-wrap">
-      <div class="mini-title">False-positive / false-negative examples</div>
-      <table class="errors">
-        <thead>
-          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/Q6GL78" target="_blank" rel="noreferrer">Q6GL78</a></td>
-              <td>Amphibian</td>
-              <td>Reptile</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/A0A663DYT0" target="_blank" rel="noreferrer">A0A663DYT0</a></td>
-              <td>Bird</td>
-              <td>Reptile</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/Q1RM69" target="_blank" rel="noreferrer">Q1RM69</a></td>
-              <td>Fish</td>
-              <td>Reptile</td>
-            </tr>
-            
-        </tbody>
-      </table>
-      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
-    </div>
-    
-      </div>
-
-      <div class="footer-line">
-        <span>Feature build 17.06s</span>
-        <span>Save 8.46s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
-      </div>
-    </article>
-    
-
-    <article class="run-card">
-      <div class="run-head">
-        <div>
-          <h2>random_forest_taxonomy_sequence_kmer</h2>
-          <p>information.csv · target Taxonomic Group · protein 3-mer · k=3</p>
-        </div>
-        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">protein</span><span class="chip chip-neutral">holdout</span></div>
-      </div>
-
-      <div class="meta-line">
-        <span><strong>Classes</strong> Amphibian, Mammal, Fish +2 more</span>
-        <span><strong>Valid rows</strong> 29391</span>
-        <span><strong>Prediction rows</strong> 4409</span>
-        <span><strong>Model size</strong> 6.61 MB</span>
-        <span><strong>Output size</strong> 39.07 MB</span>
-        <span><strong>Total wall</strong> 1m 41.1s</span>
-      </div>
-
-      <div class="metrics-grid">
-        
-    <div class="metric">
-      <span>Accuracy</span>
-      <strong>0.915</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Holdout</span>
-      <strong>0.150</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Feature dim</span>
-      <strong>8,887</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Train wall</span>
-      <strong>21.57s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>Infer wall</span>
-      <strong>0.10s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
-      </div>
-
-      <div class="detail-grid">
-        
-    <div class="matrix-wrap">
-      <div class="mini-title">Confusion matrix</div>
-      <table class="matrix">
-        <thead>
-          <tr><th></th><th>Amphibian</th><th>Mammal</th><th>Fish</th><th>Reptile</th><th>Bird</th></tr>
-        </thead>
-        <tbody>
-          <tr><th>Amphibian</th><td style="background: rgba(32, 99, 171, 0.575)" title="661">661</td><td style="background: rgba(32, 99, 171, 0.139)" title="27">27</td><td style="background: rgba(32, 99, 171, 0.126)" title="9">9</td><td style="background: rgba(32, 99, 171, 0.155)" title="51">51</td><td style="background: rgba(32, 99, 171, 0.121)" title="2">2</td></tr><tr><th>Mammal</th><td style="background: rgba(32, 99, 171, 0.165)" title="65">65</td><td style="background: rgba(32, 99, 171, 0.571)" title="656">656</td><td style="background: rgba(32, 99, 171, 0.123)" title="4">4</td><td style="background: rgba(32, 99, 171, 0.136)" title="23">23</td><td style="background: rgba(32, 99, 171, 0.121)" title="2">2</td></tr><tr><th>Fish</th><td style="background: rgba(32, 99, 171, 0.145)" title="37">37</td><td style="background: rgba(32, 99, 171, 0.125)" title="7">7</td><td style="background: rgba(32, 99, 171, 0.597)" title="694">694</td><td style="background: rgba(32, 99, 171, 0.128)" title="12">12</td><td style="background: rgba(32, 99, 171, 0.120)" title="0">0</td></tr><tr><th>Reptile</th><td style="background: rgba(32, 99, 171, 0.156)" title="52">52</td><td style="background: rgba(32, 99, 171, 0.138)" title="26">26</td><td style="background: rgba(32, 99, 171, 0.123)" title="4">4</td><td style="background: rgba(32, 99, 171, 0.731)" title="888">888</td><td style="background: rgba(32, 99, 171, 0.123)" title="5">5</td></tr><tr><th>Bird</th><td style="background: rgba(32, 99, 171, 0.137)" title="24">24</td><td style="background: rgba(32, 99, 171, 0.124)" title="6">6</td><td style="background: rgba(32, 99, 171, 0.121)" title="1">1</td><td style="background: rgba(32, 99, 171, 0.133)" title="19">19</td><td style="background: rgba(32, 99, 171, 0.900)" title="1134">1,134</td></tr>
-        </tbody>
-      </table>
-    </div>
-    
-        
-    <div class="errors-wrap">
-      <div class="mini-title">False-positive / false-negative examples</div>
-      <table class="errors">
-        <thead>
-          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/A0A087VQ86" target="_blank" rel="noreferrer">A0A087VQ86</a></td>
-              <td>Bird</td>
-              <td>Mammal</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/A0A8C5MRI8" target="_blank" rel="noreferrer">A0A8C5MRI8</a></td>
-              <td>Amphibian</td>
-              <td>Fish</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/Q1RM69" target="_blank" rel="noreferrer">Q1RM69</a></td>
-              <td>Fish</td>
-              <td>Amphibian</td>
-            </tr>
-            
-        </tbody>
-      </table>
-      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
-    </div>
-    
-      </div>
-
-      <div class="footer-line">
-        <span>Feature build 1m 2.3s</span>
-        <span>Save 5.31s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
-      </div>
-    </article>
-    
-
-    <article class="run-card">
-      <div class="run-head">
-        <div>
-          <h2>random_forest_coi5p_taxonomy</h2>
-          <p>coi5p_information.csv · target Taxonomic Group · DNA Frequency Profile</p>
-        </div>
-        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">nucleotide</span><span class="chip chip-neutral">holdout</span></div>
       </div>
 
       <div class="meta-line">
@@ -401,16 +181,6 @@
       <strong>0.29s</strong>
     </div>
     
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
       </div>
 
       <div class="detail-grid">
@@ -427,6 +197,7 @@
       </table>
     </div>
     
+                
         
     <div class="errors-wrap">
       <div class="mini-title">False-positive / false-negative examples</div>
@@ -464,7 +235,6 @@
       <div class="footer-line">
         <span>Feature build 1.88s</span>
         <span>Save 3.02s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
       </div>
     </article>
     
@@ -472,10 +242,10 @@
     <article class="run-card">
       <div class="run-head">
         <div>
-          <h2>random_forest_coi5p_taxonomy_sequence_kmer</h2>
-          <p>coi5p_information.csv · target Taxonomic Group · dna 3-mer · k=3</p>
+                    <h2>COI-5P 3-mer sequence</h2>
+                    <p>All COI-5P groups · target Taxonomic Group · k=3</p>
+                    <div class="run-tags">sequence-kmer · dna · holdout</div>
         </div>
-        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">dna</span><span class="chip chip-neutral">holdout</span></div>
       </div>
 
       <div class="meta-line">
@@ -514,16 +284,6 @@
       <strong>0.42s</strong>
     </div>
     
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
       </div>
 
       <div class="detail-grid">
@@ -540,6 +300,7 @@
       </table>
     </div>
     
+                
         
     <div class="errors-wrap">
       <div class="mini-title">False-positive / false-negative examples</div>
@@ -577,7 +338,6 @@
       <div class="footer-line">
         <span>Feature build 3.23s</span>
         <span>Save 2.30s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
       </div>
     </article>
     
@@ -585,10 +345,10 @@
     <article class="run-card">
       <div class="run-head">
         <div>
-          <h2>random_forest_ursus_embedding_v2</h2>
-          <p>ursus_coi5p_information_v2.csv · target Species · DNA Frequency Profile</p>
+                    <h2>Bear species profile</h2>
+                    <p>Ursus arctos vs Ursus maritimus · target Species · DNA Frequency Profile</p>
+                    <div class="run-tags">embedding · nucleotide · cross-validation</div>
         </div>
-        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">nucleotide</span><span class="chip chip-neutral">cross-validation</span></div>
       </div>
 
       <div class="meta-line">
@@ -627,16 +387,6 @@
       <strong>0.19s</strong>
     </div>
     
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
       </div>
 
       <div class="detail-grid">
@@ -653,13 +403,30 @@
       </table>
     </div>
     
+                
+        <div class="species-gallery">
+            <div class="mini-title">Reference species images</div>
+            <div class="species-grid">
+                
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/European_Brown_Bear_%2850374046718%29.jpg/640px-European_Brown_Bear_%2850374046718%29.jpg" alt="Brown bear" loading="lazy" />
+                            <figcaption>Brown bear</figcaption>
+                        </figure>
+                        
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Polar_bear_on_sea_ice_%2852791040875%29.jpg/640px-Polar_bear_on_sea_ice_%2852791040875%29.jpg" alt="Polar bear" loading="lazy" />
+                            <figcaption>Polar bear</figcaption>
+                        </figure>
+                        
+            </div>
+        </div>
+        
         <div class='errors-empty'>No misclassifications in the selected sample.</div>
       </div>
 
       <div class="footer-line">
         <span>Feature build 0.05s</span>
         <span>Save 2.98s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
       </div>
     </article>
     
@@ -667,10 +434,10 @@
     <article class="run-card">
       <div class="run-head">
         <div>
-          <h2>random_forest_ursus_kmer_v2</h2>
-          <p>ursus_coi5p_information_v2.csv · target Species · dna 3-mer · k=3</p>
+                    <h2>Bear species 3-mer</h2>
+                    <p>Ursus arctos vs Ursus maritimus · target Species · k=3</p>
+                    <div class="run-tags">sequence-kmer · dna · cross-validation</div>
         </div>
-        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">dna</span><span class="chip chip-neutral">cross-validation</span></div>
       </div>
 
       <div class="meta-line">
@@ -709,16 +476,6 @@
       <strong>0.23s</strong>
     </div>
     
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
       </div>
 
       <div class="detail-grid">
@@ -735,6 +492,24 @@
       </table>
     </div>
     
+                
+        <div class="species-gallery">
+            <div class="mini-title">Reference species images</div>
+            <div class="species-grid">
+                
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/European_Brown_Bear_%2850374046718%29.jpg/640px-European_Brown_Bear_%2850374046718%29.jpg" alt="Brown bear" loading="lazy" />
+                            <figcaption>Brown bear</figcaption>
+                        </figure>
+                        
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Polar_bear_on_sea_ice_%2852791040875%29.jpg/640px-Polar_bear_on_sea_ice_%2852791040875%29.jpg" alt="Polar bear" loading="lazy" />
+                            <figcaption>Polar bear</figcaption>
+                        </figure>
+                        
+            </div>
+        </div>
+        
         
     <div class="errors-wrap">
       <div class="mini-title">False-positive / false-negative examples</div>
@@ -766,7 +541,6 @@
       <div class="footer-line">
         <span>Feature build 0.09s</span>
         <span>Save 1.43s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
       </div>
     </article>
     
@@ -774,10 +548,10 @@
     <article class="run-card">
       <div class="run-head">
         <div>
-          <h2>random_forest_vole_embedding_cv</h2>
-          <p>vole_coi5p_information.csv · target Species · DNA Frequency Profile</p>
+                    <h2>Vole species profile</h2>
+                    <p>Microtus agrestis vs Microtus arvalis · target Species · DNA Frequency Profile</p>
+                    <div class="run-tags">embedding · nucleotide · cross-validation</div>
         </div>
-        <div class="badges"><span class="chip chip-accent">embedding</span><span class="chip chip-neutral">nucleotide</span><span class="chip chip-neutral">cross-validation</span></div>
       </div>
 
       <div class="meta-line">
@@ -816,16 +590,6 @@
       <strong>0.23s</strong>
     </div>
     
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
       </div>
 
       <div class="detail-grid">
@@ -842,6 +606,24 @@
       </table>
     </div>
     
+                
+        <div class="species-gallery">
+            <div class="mini-title">Reference species images</div>
+            <div class="species-grid">
+                
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Microtus_agrestis.JPG/640px-Microtus_agrestis.JPG" alt="Field vole" loading="lazy" />
+                            <figcaption>Field vole</figcaption>
+                        </figure>
+                        
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Microtus_arvalis.jpg/640px-Microtus_arvalis.jpg" alt="Common vole" loading="lazy" />
+                            <figcaption>Common vole</figcaption>
+                        </figure>
+                        
+            </div>
+        </div>
+        
         
     <div class="errors-wrap">
       <div class="mini-title">False-positive / false-negative examples</div>
@@ -879,7 +661,6 @@
       <div class="footer-line">
         <span>Feature build 0.16s</span>
         <span>Save 2.68s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
       </div>
     </article>
     
@@ -887,10 +668,10 @@
     <article class="run-card">
       <div class="run-head">
         <div>
-          <h2>random_forest_vole_kmer_cv</h2>
-          <p>vole_coi5p_information.csv · target Species · dna 3-mer · k=3</p>
+                    <h2>Vole species 3-mer</h2>
+                    <p>Microtus agrestis vs Microtus arvalis · target Species · k=3</p>
+                    <div class="run-tags">sequence-kmer · dna · cross-validation</div>
         </div>
-        <div class="badges"><span class="chip chip-secondary">sequence-kmer</span><span class="chip chip-neutral">dna</span><span class="chip chip-neutral">cross-validation</span></div>
       </div>
 
       <div class="meta-line">
@@ -929,16 +710,6 @@
       <strong>0.30s</strong>
     </div>
     
-    <div class="metric">
-      <span>GPU train</span>
-      <strong>0.00s</strong>
-    </div>
-    
-    <div class="metric">
-      <span>GPU infer</span>
-      <strong>0.00s</strong>
-    </div>
-    
       </div>
 
       <div class="detail-grid">
@@ -955,6 +726,24 @@
       </table>
     </div>
     
+                
+        <div class="species-gallery">
+            <div class="mini-title">Reference species images</div>
+            <div class="species-grid">
+                
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Microtus_agrestis.JPG/640px-Microtus_agrestis.JPG" alt="Field vole" loading="lazy" />
+                            <figcaption>Field vole</figcaption>
+                        </figure>
+                        
+                        <figure class="species-card">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Microtus_arvalis.jpg/640px-Microtus_arvalis.jpg" alt="Common vole" loading="lazy" />
+                            <figcaption>Common vole</figcaption>
+                        </figure>
+                        
+            </div>
+        </div>
+        
         
     <div class="errors-wrap">
       <div class="mini-title">False-positive / false-negative examples</div>
@@ -992,7 +781,6 @@
       <div class="footer-line">
         <span>Feature build 0.48s</span>
         <span>Save 2.60s</span>
-        <span>GPU timing fields are shown when present in the run metadata. 0.00s train · 0.00s infer</span>
       </div>
     </article>
     
