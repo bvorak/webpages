@@ -107,7 +107,7 @@
         <p class="lede">This dashboard scans each trained run under the output tree, then lines up the feature source, sequence type, taxonomic target, accuracy, wall-clock efficiency, confusion matrix, and linked misclassification examples from the BOLD input database.</p>
       </div>
       <div class="hero-side">
-        <p class="note">Highest accuracy: 1.000 on Bear species profile. The legacy protein benchmark is excluded here so the page stays focused on the COI-5P and species-level comparisons.</p>
+        <p class="note">Highest accuracy: 1.000 on Bear species profile. The legacy protein benchmark is excluded here to focus on the COI-5P and species-level models. Note: The custom DNA Frequency Profile embedding improves upon basic k-mers by transforming sequences into a rich 386-feature vector. It combines global composition stats with 10 positional bins to capture spatial structure, providing a more precise &#x27;fingerprint&#x27; to improve classification.</p>
       </div>
     </div>
 
@@ -198,38 +198,6 @@
     </div>
     
                 
-        
-    <div class="errors-wrap">
-      <div class="mini-title">False-positive / false-negative examples</div>
-      <table class="errors">
-        <thead>
-          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/GBAP5758-15.COI-5P" target="_blank" rel="noreferrer">GBAP5758-15.COI-5P</a></td>
-              <td>Amphibian</td>
-              <td>Mammal</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/GBAAM35479-25.COI-5P" target="_blank" rel="noreferrer">GBAAM35479-25.COI-5P</a></td>
-              <td>Reptile</td>
-              <td>Amphibian</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/GBIR4875-13.COI-5P" target="_blank" rel="noreferrer">GBIR4875-13.COI-5P</a></td>
-              <td>Bird</td>
-              <td>Mammal</td>
-            </tr>
-            
-        </tbody>
-      </table>
-      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
-    </div>
-    
       </div>
 
       <div class="footer-line">
@@ -301,38 +269,6 @@
     </div>
     
                 
-        
-    <div class="errors-wrap">
-      <div class="mini-title">False-positive / false-negative examples</div>
-      <table class="errors">
-        <thead>
-          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/GBABA23610-26.COI-5P" target="_blank" rel="noreferrer">GBABA23610-26.COI-5P</a></td>
-              <td>Amphibian</td>
-              <td>Mammal</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/BCAHF071-17.COI-5P" target="_blank" rel="noreferrer">BCAHF071-17.COI-5P</a></td>
-              <td>Reptile</td>
-              <td>Amphibian</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/GBAAO9223-25.COI-5P" target="_blank" rel="noreferrer">GBAAO9223-25.COI-5P</a></td>
-              <td>Amphibian</td>
-              <td>Reptile</td>
-            </tr>
-            
-        </tbody>
-      </table>
-      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
-    </div>
-    
       </div>
 
       <div class="footer-line">
@@ -409,19 +345,18 @@
             <div class="species-grid">
                 
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/European_Brown_Bear_%2850374046718%29.jpg/640px-European_Brown_Bear_%2850374046718%29.jpg" alt="Brown bear" loading="lazy" />
+                            <img src="assets/brown_bear.jpg" alt="Brown bear" loading="lazy" />
                             <figcaption>Brown bear</figcaption>
                         </figure>
                         
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Polar_bear_on_sea_ice_%2852791040875%29.jpg/640px-Polar_bear_on_sea_ice_%2852791040875%29.jpg" alt="Polar bear" loading="lazy" />
+                            <img src="assets/polar_bear.jpg" alt="Polar bear" loading="lazy" />
                             <figcaption>Polar bear</figcaption>
                         </figure>
                         
             </div>
         </div>
         
-        <div class='errors-empty'>No misclassifications in the selected sample.</div>
       </div>
 
       <div class="footer-line">
@@ -498,44 +433,18 @@
             <div class="species-grid">
                 
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/European_Brown_Bear_%2850374046718%29.jpg/640px-European_Brown_Bear_%2850374046718%29.jpg" alt="Brown bear" loading="lazy" />
+                            <img src="assets/brown_bear.jpg" alt="Brown bear" loading="lazy" />
                             <figcaption>Brown bear</figcaption>
                         </figure>
                         
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Polar_bear_on_sea_ice_%2852791040875%29.jpg/640px-Polar_bear_on_sea_ice_%2852791040875%29.jpg" alt="Polar bear" loading="lazy" />
+                            <img src="assets/polar_bear.jpg" alt="Polar bear" loading="lazy" />
                             <figcaption>Polar bear</figcaption>
                         </figure>
                         
             </div>
         </div>
         
-        
-    <div class="errors-wrap">
-      <div class="mini-title">False-positive / false-negative examples</div>
-      <table class="errors">
-        <thead>
-          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/GBAAW64558-24.COI-5P" target="_blank" rel="noreferrer">GBAAW64558-24.COI-5P</a></td>
-              <td>Ursus arctos</td>
-              <td>Ursus maritimus</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/FBTPH053-15.COI-5P" target="_blank" rel="noreferrer">FBTPH053-15.COI-5P</a></td>
-              <td>Ursus maritimus</td>
-              <td>Ursus arctos</td>
-            </tr>
-            
-        </tbody>
-      </table>
-      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
-    </div>
-    
       </div>
 
       <div class="footer-line">
@@ -612,50 +521,18 @@
             <div class="species-grid">
                 
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Microtus_agrestis.JPG/640px-Microtus_agrestis.JPG" alt="Field vole" loading="lazy" />
+                            <img src="assets/field_vole.jpg" alt="Field vole" loading="lazy" />
                             <figcaption>Field vole</figcaption>
                         </figure>
                         
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Microtus_arvalis.jpg/640px-Microtus_arvalis.jpg" alt="Common vole" loading="lazy" />
+                            <img src="assets/common_vole.jpg" alt="Common vole" loading="lazy" />
                             <figcaption>Common vole</figcaption>
                         </figure>
                         
             </div>
         </div>
         
-        
-    <div class="errors-wrap">
-      <div class="mini-title">False-positive / false-negative examples</div>
-      <table class="errors">
-        <thead>
-          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/NLMAM092-25.COI-5P" target="_blank" rel="noreferrer">NLMAM092-25.COI-5P</a></td>
-              <td>Microtus agrestis</td>
-              <td>Microtus arvalis</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/NLMAM095-25.COI-5P" target="_blank" rel="noreferrer">NLMAM095-25.COI-5P</a></td>
-              <td>Microtus agrestis</td>
-              <td>Microtus arvalis</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/NLMAM096-25.COI-5P" target="_blank" rel="noreferrer">NLMAM096-25.COI-5P</a></td>
-              <td>Microtus agrestis</td>
-              <td>Microtus arvalis</td>
-            </tr>
-            
-        </tbody>
-      </table>
-      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
-    </div>
-    
       </div>
 
       <div class="footer-line">
@@ -732,50 +609,18 @@
             <div class="species-grid">
                 
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Microtus_agrestis.JPG/640px-Microtus_agrestis.JPG" alt="Field vole" loading="lazy" />
+                            <img src="assets/field_vole.jpg" alt="Field vole" loading="lazy" />
                             <figcaption>Field vole</figcaption>
                         </figure>
                         
                         <figure class="species-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Microtus_arvalis.jpg/640px-Microtus_arvalis.jpg" alt="Common vole" loading="lazy" />
+                            <img src="assets/common_vole.jpg" alt="Common vole" loading="lazy" />
                             <figcaption>Common vole</figcaption>
                         </figure>
                         
             </div>
         </div>
         
-        
-    <div class="errors-wrap">
-      <div class="mini-title">False-positive / false-negative examples</div>
-      <table class="errors">
-        <thead>
-          <tr><th>Input record</th><th>FN true</th><th>FP predicted</th></tr>
-        </thead>
-        <tbody>
-          
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/FBMAM094-10.COI-5P" target="_blank" rel="noreferrer">FBMAM094-10.COI-5P</a></td>
-              <td>Microtus agrestis</td>
-              <td>Microtus arvalis</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/MAMAA282-21.COI-5P" target="_blank" rel="noreferrer">MAMAA282-21.COI-5P</a></td>
-              <td>Microtus agrestis</td>
-              <td>Microtus arvalis</td>
-            </tr>
-            
-            <tr>
-              <td><a href="https://portal.boldsystems.org/record/NLMAM092-25.COI-5P" target="_blank" rel="noreferrer">NLMAM092-25.COI-5P</a></td>
-              <td>Microtus agrestis</td>
-              <td>Microtus arvalis</td>
-            </tr>
-            
-        </tbody>
-      </table>
-      <div class="error-note">Each row is misclassified, so it is a false negative for the true label and a false positive for the predicted label.</div>
-    </div>
-    
       </div>
 
       <div class="footer-line">
